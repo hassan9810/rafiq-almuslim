@@ -271,15 +271,12 @@ export function HeroSection() {
 
             {/* App name + subtitle */}
             <div className="space-y-3">
-              <motion.h1
-                initial={{ opacity: 0, y: 28 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, type: 'spring', stiffness: 100 }}
+              <h1
                 className="font-arabic text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight"
                 style={{ lineHeight: '1.5' }}
               >
                 {t('welcome')}
-              </motion.h1>
+              </h1>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}

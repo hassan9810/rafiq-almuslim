@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -8,34 +8,35 @@ import { ErrorBoundary } from "./components/ErrorBoundary";
 import { AppLayout } from "./components/AppLayout";
 import { useAppStore } from "./store/useAppStore";
 import Index from "./pages/Index";
-import QuranPage from "./pages/QuranPage";
-import RecitersPage from "./pages/RecitersPage";
-import SurahReader from "./pages/SurahReader";
-import MushafPage from "./pages/MushafPage";
-import TextMushafPage from "./pages/TextMushafPage";
-import PrayerTimesPage from "./pages/PrayerTimesPage";
-import QiblaPage from "./pages/QiblaPage";
-import RadioPage from "./pages/RadioPage";
-import TafsirPage from "./pages/TafsirPage";
-import TafsirComparePage from "./pages/TafsirComparePage";
-import ZakatPage from "./pages/ZakatPage";
-import VideoGeneratorPage from "./pages/VideoGeneratorPage";
-import HadithPage from "./pages/HadithPage";
-import AzkarPage from "./pages/AzkarPage";
-import HisnMuslimPage from "./pages/HisnMuslimPage";
-import TranslationsPage from "./pages/TranslationsPage";
-import TranslationReaderPage from "./pages/TranslationReaderPage";
-import E3rabPage from "./pages/E3rabPage";
-import AyahByAyahPage from "./pages/AyahByAyahPage";
-import BookmarksPage from "./pages/BookmarksPage";
-import SearchPage from "./pages/SearchPage";
-import MemorizationPage from "./pages/MemorizationPage";
-import ReadingPlanPage from "./pages/ReadingPlanPage";
-import TasbeehPage from "./pages/TasbeehPage";
-import ShareAyahPage from "./pages/ShareAyahPage";
-import NotFound from "./pages/NotFound";
-import CalendarPage from "./pages/CalendarPage";
-import TilawahPage from "./pages/TilawahPage";
+
+const QuranPage = lazy(() => import("./pages/QuranPage"));
+const RecitersPage = lazy(() => import("./pages/RecitersPage"));
+const SurahReader = lazy(() => import("./pages/SurahReader"));
+const MushafPage = lazy(() => import("./pages/MushafPage"));
+const TextMushafPage = lazy(() => import("./pages/TextMushafPage"));
+const PrayerTimesPage = lazy(() => import("./pages/PrayerTimesPage"));
+const QiblaPage = lazy(() => import("./pages/QiblaPage"));
+const RadioPage = lazy(() => import("./pages/RadioPage"));
+const TafsirPage = lazy(() => import("./pages/TafsirPage"));
+const TafsirComparePage = lazy(() => import("./pages/TafsirComparePage"));
+const ZakatPage = lazy(() => import("./pages/ZakatPage"));
+const VideoGeneratorPage = lazy(() => import("./pages/VideoGeneratorPage"));
+const HadithPage = lazy(() => import("./pages/HadithPage"));
+const AzkarPage = lazy(() => import("./pages/AzkarPage"));
+const HisnMuslimPage = lazy(() => import("./pages/HisnMuslimPage"));
+const TranslationsPage = lazy(() => import("./pages/TranslationsPage"));
+const TranslationReaderPage = lazy(() => import("./pages/TranslationReaderPage"));
+const E3rabPage = lazy(() => import("./pages/E3rabPage"));
+const AyahByAyahPage = lazy(() => import("./pages/AyahByAyahPage"));
+const BookmarksPage = lazy(() => import("./pages/BookmarksPage"));
+const SearchPage = lazy(() => import("./pages/SearchPage"));
+const MemorizationPage = lazy(() => import("./pages/MemorizationPage"));
+const ReadingPlanPage = lazy(() => import("./pages/ReadingPlanPage"));
+const TasbeehPage = lazy(() => import("./pages/TasbeehPage"));
+const ShareAyahPage = lazy(() => import("./pages/ShareAyahPage"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const CalendarPage = lazy(() => import("./pages/CalendarPage"));
+const TilawahPage = lazy(() => import("./pages/TilawahPage"));
 
 const queryClient = new QueryClient();
 
@@ -54,8 +55,9 @@ const App = () => {
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <Routes>
-            <Route element={<AppLayout />}>
+          <Suspense fallback={<div className="min-h-[60vh] bg-background" />}>
+            <Routes>
+              <Route element={<AppLayout />}>
             <Route path="/" element={<Index />} />
             <Route path="/quran" element={<QuranPage />} />
             <Route path="/reciters" element={<RecitersPage />} />
@@ -85,9 +87,10 @@ const App = () => {
             <Route path="/bookmarks" element={<BookmarksPage />} />
             <Route path="/calendar" element={<CalendarPage />} />
             <Route path="/tilawah" element={<TilawahPage />} />
-            <Route path="*" element={<NotFound />} />
-          </Route>
-        </Routes>
+                <Route path="*" element={<NotFound />} />
+              </Route>
+            </Routes>
+          </Suspense>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
